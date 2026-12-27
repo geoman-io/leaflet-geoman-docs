@@ -2,6 +2,30 @@
 title: Leaflet-Geoman Pro ⭐
 description: "Release history and changelog for Leaflet-Geoman Pro version."
 ---
+## v2.20.6 Fallback translations and option arrays
+November 2026
+
+- `setLang(lang, override, fallback)` no longer overwrites the fallback language with the override, so switching back to the fallback shows its built-in text.
+- `setGlobalOptions` replaces array options such as `snappingOrder` instead of merging them index by index. This also covers the Pro options `snapGuidesAngles`, `requireContainment` and `preventIntersection`, which had their own workarounds. The stored array is a copy, so changing the passed array afterwards no longer changes the option.
+- When several layers are equally close, snapping prefers the oldest layer again; the sort read an id that the distance result never had.
+- A layer added to a group just before a temporary Geoman layer gets its group reference, so `syncLayersOnDrag: true` moves it with the group.
+- `pm:*` events reach the groups a layer belongs to right after it changes groups, instead of the groups cached up to one second earlier.
+- In global scale mode, a layer added just before a temporary or ignored layer gets scale handles too.
+
+## v2.20.5 Drag release and group sync
+November 2026
+
+- Releasing a layer drag outside the map, or over an element that stops the event, ends the drag and restores map panning.
+- A layer that belongs to several groups with `syncLayersOnDrag: true` drags the layers of all of its groups, not only the last group's. A layer shared by two of those groups moves once.
+- Finishing a polygon or cut with fewer than three distinct positions, a non-finite vertex, or an exactly collinear ring leaves the drawing open.
+
+## v2.20.4 Measurement and rotation accuracy
+November 2026
+
+- Polygon and rectangle measurements no longer count each ring twice. The perimeter was pushed once for a closed ring and again unconditionally.
+- Rotation angles are no longer off by pixel rounding. `calcAngle` read corners with `latLngToContainerPoint`, which rounds to whole pixels, so an imported rotated rectangle got a skewed initial angle and was not axis-aligned after rotating back to 0°.
+- A layer removed from a `FeatureGroup` no longer keeps dragging that group's layers along with `syncLayersOnDrag`. The `layerremove` handler passed the group instead of the removed layer and deleted from the wrong field, so the layer kept its stale parent-group reference.
+
 ## v2.20.3 Empty rings and non-finite input
 November 2026
 

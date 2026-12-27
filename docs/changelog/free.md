@@ -3,6 +3,35 @@ title: Leaflet-Geoman Free
 description: "Release history and changelog for Leaflet-Geoman Free version."
 ---
 
+## [2.20.9] - 2026-12-10
+
+### Fixed
+
+- Toolbar buttons disabled before their first render respond to clicks and action clicks after being enabled.
+- `setLang(lang, override, fallback)` no longer overwrites the fallback language with the override, so switching back to the fallback shows its built-in text.
+- `setGlobalOptions` replaces array options such as `snappingOrder` instead of merging them index by index.
+- When several layers are equally close, snapping prefers the oldest layer again; the sort read an id that the distance result never had.
+- A layer added to a group just before a temporary Geoman layer gets its group reference, so `syncLayersOnDrag: true` moves it with the group.
+- `pm:*` events reach the groups a layer belongs to right after it changes groups, instead of the groups cached up to one second earlier.
+
+## [2.20.8] - 2026-11-18
+
+### Fixed
+
+- Releasing a layer drag outside the map, or over an element that stops the event, ends the drag and restores map panning ([#1695](https://github.com/geoman-io/leaflet-geoman/pull/1695)).
+- A layer that belongs to several groups with `syncLayersOnDrag: true` drags the layers of all of its groups, not only the last group's. A layer shared by two of those groups moves once.
+- Finishing a polygon or cut with fewer than three distinct positions, a non-finite vertex, or an exactly collinear ring leaves the drawing open ([#1695](https://github.com/geoman-io/leaflet-geoman/pull/1695)).
+
+## [2.20.7] - 2026-11-18
+
+### Fixed
+
+- The rotation angle (`getAngle`, `pm:rotate*` events) of an imported rotated rectangle is no longer off by a fraction of a degree. It was computed from container points rounded to whole pixels ([#1716](https://github.com/geoman-io/leaflet-geoman/pull/1716)).
+- A layer removed from a FeatureGroup no longer drags along with that group's layers when `syncLayersOnDrag` is `true`. The layer kept its reference to the group ([#1717](https://github.com/geoman-io/leaflet-geoman/pull/1717)).
+- A circle whose center is `NaN` or `Infinity` no longer throws while building its snap ring. A non-finite min radius returns the start point instead of an invalid `LatLng`.
+- Cut and containment ignore a ring that contains `NaN` or `Infinity`, instead of throwing or deleting the polygon.
+- `changeControlOrder(null)` no longer throws.
+
 ## [2.20.6] - 2026-11-04
 
 ### Fixed
