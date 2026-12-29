@@ -3,6 +3,13 @@ title: Leaflet-Geoman Free
 description: "Release history and changelog for Leaflet-Geoman Free version."
 ---
 
+## [2.20.10] - 2026-12-29
+
+### Fixed
+
+- Cut removes the portions of a line inside the drawn polygon. Line portions outside the polygon, inside its holes, or along its boundary remain.
+- A line that only touches the drawn cut polygon at a point, or runs along its edge, stays in one piece. It was split at those points before.
+
 ## [2.20.9] - 2026-12-10
 
 ### Fixed
